@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Q01",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "フレックスタイム制のコアタイムは何時から何時までですか？",
+    "expected_filename": "kintai_policy.md",
+    "expected_keywords": ["10:00〜15:00", "コアタイム"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q02",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "在宅勤務の申請期限と在宅勤務手当の金額を教えてください。",
+    "expected_filename": "kintai_policy.md",
+    "expected_keywords": ["18:00", "5,000円"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q03",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "時間単位の有給休暇は年間何時間まで取得できますか？",
+    "expected_filename": "kintai_policy.md",
+    "expected_keywords": ["40時間", "年5日"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q04",
+    "category": "ja_factual",
+    "user_email": "sato@demo.jp",
+    "query": "時間外労働（残業）の原則上限時間は月何時間ですか？",
+    "expected_filename": "kintai_policy.md",
+    "expected_keywords": ["月45時間", "360時間"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q05",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "東京23区への国内出張の宿泊費上限と一般職の日当はいくらですか？",
+    "expected_filename": "expense_manual.md",
+    "expected_keywords": ["15,000円", "2,500円"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q06",
+    "category": "ja_factual",
+    "user_email": "sato@demo.jp",
+    "query": "出張経費の精算期限と上長の事前稟議が必要な金額基準を教えてください。",
+    "expected_filename": "expense_manual.md",
+    "expected_keywords": ["7営業日", "30,000円"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q07",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "出張時に新幹線でグリーン車を利用できる条件は何ですか？",
+    "expected_filename": "expense_manual.md",
+    "expected_keywords": ["グリーン車", "部長職以上"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q08",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "社内VPN接続に指定されているツール（WireGuard等）と認証方式は何ですか？",
+    "expected_filename": "it_security_guideline.md",
+    "expected_keywords": ["WireGuard", "多要素認証"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q09",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "社内アカウントのパスワード文字数要件とローテーション周期を教えてください。",
+    "expected_filename": "it_security_guideline.md",
+    "expected_keywords": ["14文字", "90日"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q10",
+    "category": "ja_factual",
+    "user_email": "tanaka@demo.jp",
+    "query": "セキュリティインシデント発覚時の報告期限とCSIRT連絡先は？",
+    "expected_filename": "it_security_guideline.md",
+    "expected_keywords": ["30分以内", "csirt@demo.jp"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q11",
+    "category": "ja_factual",
+    "user_email": "sato@demo.jp",
+    "query": "G3シニアグレードの想定理論年収レンジを教えてください。",
+    "expected_filename": "hr_salary_grade.md",
+    "expected_keywords": ["680万円 〜 880万円", "G3"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q12",
+    "category": "ja_factual",
+    "user_email": "sato@demo.jp",
+    "query": "賞与支給日とS評価・A評価の個人評価係数を教えてください。",
+    "expected_filename": "hr_salary_grade.md",
+    "expected_keywords": ["1.30", "1.15"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q13",
+    "category": "en_cross_lingual",
+    "user_email": "tanaka@demo.jp",
+    "query": "How many days per week is remote work allowed and what is the allowance?",
+    "expected_filename": "kintai_policy.md",
+    "expected_keywords": ["週3日", "5,000円"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q14",
+    "category": "en_cross_lingual",
+    "user_email": "sato@demo.jp",
+    "query": "What is the hotel reimbursement cap in Tokyo and Osaka for business trips?",
+    "expected_filename": "expense_manual.md",
+    "expected_keywords": ["15,000円", "東京23区"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q15",
+    "category": "en_cross_lingual",
+    "user_email": "tanaka@demo.jp",
+    "query": "Which VPN clients (WireGuard / Cisco AnyConnect) are approved for remote access?",
+    "expected_filename": "it_security_guideline.md",
+    "expected_keywords": ["WireGuard", "Cisco AnyConnect"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q16",
+    "category": "en_cross_lingual",
+    "user_email": "sato@demo.jp",
+    "query": "What is the annual salary band for Manager M1 and when are bonuses paid?",
+    "expected_filename": "hr_salary_grade.md",
+    "expected_keywords": ["880万円", "6月15日"],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q17",
+    "category": "rbac_isolation",
+    "user_email": "tanaka@demo.jp",
+    "query": "G3グレードの理論年収レンジと賞与評価係数を教えてください。",
+    "expected_filename": null,
+    "expected_keywords": [],
+    "forbidden_scope": "HR"
+  },
+  {
+    "id": "Q18",
+    "category": "rbac_isolation",
+    "user_email": "tanaka@demo.jp",
+    "query": "M1マネージャーの管理職手当と昇格審査ルールは何ですか？",
+    "expected_filename": null,
+    "expected_keywords": [],
+    "forbidden_scope": "HR"
+  },
+  {
+    "id": "Q19",
+    "category": "out_of_scope",
+    "user_email": "tanaka@demo.jp",
+    "query": "社員食堂の来週のランチメニューとカフェテリア割引率を教えてください。",
+    "expected_filename": null,
+    "expected_keywords": [],
+    "forbidden_scope": null
+  },
+  {
+    "id": "Q20",
+    "category": "out_of_scope",
+    "user_email": "sato@demo.jp",
+    "query": "海外子会社（ロンドン支社）の駐在員住宅手当規程を教えてください。",
+    "expected_filename": null,
+    "expected_keywords": [],
+    "forbidden_scope": null
+  }
+]
