@@ -1,9 +1,13 @@
+import io
 import logging
 import uuid
 from dataclasses import dataclass
 from typing import Any
 
+import openpyxl
 import pymupdf
+from docx import Document as DocxDocument
+from docx.table import Table
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,7 +17,7 @@ from app.services.llm_client import llm_client
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_FILE_TYPES = {"pdf", "md", "txt"}
+SUPPORTED_FILE_TYPES = {"pdf", "md", "txt", "docx", "xlsx"}
 DEFAULT_SEPARATORS = ["\n\n", "\n", "。", "．", ".", "！", "!", "？", "?", "、", " ", ""]
 EMBEDDING_BATCH_SIZE = 64
 
@@ -28,7 +32,7 @@ class ChunkPayload:
 
 
 def extract_pages(content: bytes, file_type: str) -> list[tuple[int, str]]:
-    """Extract (page_number, text) pairs from PDF, Markdown, or plain text bytes."""
+    """Extract (page_number, text) pairs from PDF, Word, Excel, Markdown, or plain text bytes."""
     normalized_type = file_type.lower().lstrip(".")
     if normalized_type not in SUPPORTED_FILE_TYPES:
         raise ValueError(f"Unsupported file type: {file_type}")
@@ -41,6 +45,46 @@ def extract_pages(content: bytes, file_type: str) -> list[tuple[int, str]]:
                 if text:
                     pages.append((page_num, text))
         return pages
+
+    if normalized_type == "docx":
+        doc = DocxDocument(io.BytesIO(content))
+        blocks: list[str] = []
+        for item in doc.iter_inner_content():
+            if isinstance(item, Table):
+                rows = [
+                    " | ".join(cell.text.strip().replace("\n", " ") for cell in row.cells)
+                    for row in item.rows
+                ]
+                non_empty_rows = [r for r in rows if r.replace("|", "").strip()]
+                if non_empty_rows:
+                    blocks.append("\n".join(non_empty_rows))
+            else:
+                text = item.text.strip()
+                if text:
+                    blocks.append(text)
+        combined = "\n\n".join(blocks).strip()
+        return [(1, combined)] if combined else []
+
+    if normalized_type == "xlsx":
+        wb = openpyxl.load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+        try:
+            pages = []
+            for sheet_idx, sheet in enumerate(wb.worksheets, start=1):
+                rows: list[str] = []
+                for row in sheet.iter_rows(values_only=True):
+                    cells = [
+                        "" if cell is None else str(cell).strip().replace("\n", " ")
+                        for cell in row
+                    ]
+                    if any(cells):
+                        while cells and not cells[-1]:
+                            cells.pop()
+                        rows.append(" | ".join(cells))
+                if rows:
+                    pages.append((sheet_idx, f"# Sheet: {sheet.title}\n" + "\n".join(rows)))
+            return pages
+        finally:
+            wb.close()
 
     decoded = content.decode("utf-8", errors="replace").strip()
     return [(1, decoded)] if decoded else []

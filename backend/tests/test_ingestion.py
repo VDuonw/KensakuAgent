@@ -1,7 +1,10 @@
+import io
 import math
 
+import openpyxl
 import pymupdf
 import pytest
+from docx import Document as DocxDocument
 
 from app.core.config import settings
 from app.seed import seed_data
@@ -17,6 +20,47 @@ def _build_two_page_pdf() -> bytes:
     page2 = doc.new_page()
     page2.insert_text((72, 72), "Page Two: Business Trip Daily Allowance 2500 JPY.")
     return doc.tobytes()
+
+
+def test_docx_extraction_includes_paragraphs_and_tables() -> None:
+    doc = DocxDocument()
+    doc.add_paragraph("社内リモートワーク規程")
+    table = doc.add_table(rows=2, cols=2)
+    table.cell(0, 0).text = "手当"
+    table.cell(0, 1).text = "金額"
+    table.cell(1, 0).text = "在宅勤務手当"
+    table.cell(1, 1).text = "5,000円/月"
+    buf = io.BytesIO()
+    doc.save(buf)
+
+    pages = extract_pages(buf.getvalue(), "docx")
+    assert len(pages) == 1
+    assert pages[0][0] == 1
+    assert "社内リモートワーク規程" in pages[0][1]
+    assert "在宅勤務手当 | 5,000円/月" in pages[0][1]
+
+
+def test_xlsx_extraction_preserves_sheets_as_pages() -> None:
+    wb = openpyxl.Workbook()
+    ws1 = wb.active
+    assert ws1 is not None
+    ws1.title = "給与テーブル"
+    ws1.append(["グレード", "理論年収"])
+    ws1.append(["G3", "680万円〜880万円"])
+    ws2 = wb.create_sheet("経費上限")
+    ws2.append(["項目", "上限"])
+    ws2.append(["宿泊費", 15000])
+    buf = io.BytesIO()
+    wb.save(buf)
+
+    pages = extract_pages(buf.getvalue(), "xlsx")
+    assert len(pages) == 2
+    assert pages[0][0] == 1
+    assert "# Sheet: 給与テーブル" in pages[0][1]
+    assert "G3 | 680万円〜880万円" in pages[0][1]
+    assert pages[1][0] == 2
+    assert "# Sheet: 経費上限" in pages[1][1]
+    assert "宿泊費 | 15000" in pages[1][1]
 
 
 def test_pdf_extraction_and_chunking_preserve_page_numbers() -> None:

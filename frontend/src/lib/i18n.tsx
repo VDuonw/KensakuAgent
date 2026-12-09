@@ -77,10 +77,11 @@ const TRANSLATIONS = {
     },
     documents: {
       title: "資料管理",
-      subtitle: "PDF / Markdown / TXT をアップロードして部署スコープ付きでRAGインデックス化します",
+      subtitle:
+        "PDF / Word (.docx) / Excel (.xlsx) / Markdown / TXT をアップロードして部署スコープ付きでRAGインデックス化します",
       refresh: "更新",
       uploadTitle: "新規資料アップロード",
-      fileLabel: "ファイル (.pdf, .md, .txt / 最大10MB)",
+      fileLabel: "ファイル (.pdf, .docx, .xlsx, .md, .txt / 最大10MB)",
       titleLabel: "タイトル (任意)",
       titlePlaceholder: "例: 情報セキュリティ規程",
       scopeLabel: "公開範囲",
@@ -221,10 +222,11 @@ const TRANSLATIONS = {
     },
     documents: {
       title: "Documents",
-      subtitle: "Upload PDF / Markdown / TXT files for department-scoped RAG indexing",
+      subtitle:
+        "Upload PDF / Word (.docx) / Excel (.xlsx) / Markdown / TXT files for department-scoped RAG indexing",
       refresh: "Refresh",
       uploadTitle: "Upload Document",
-      fileLabel: "File (.pdf, .md, .txt / max 10MB)",
+      fileLabel: "File (.pdf, .docx, .xlsx, .md, .txt / max 10MB)",
       titleLabel: "Title (Optional)",
       titlePlaceholder: "e.g. Information Security Policy",
       scopeLabel: "Department Scope",

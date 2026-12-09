@@ -59,7 +59,7 @@ async def upload_document(
     if file_ext not in SUPPORTED_FILE_TYPES:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Unsupported file type '.{file_ext}'. Allowed: pdf, md, txt",
+            detail=f"Unsupported file type '.{file_ext}'. Allowed: pdf, md, txt, docx, xlsx",
         )
 
     file_bytes = await file.read()

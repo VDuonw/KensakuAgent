@@ -124,7 +124,7 @@ function DocumentsView({ user }: { user: User }) {
             </label>
             <input
               type="file"
-              accept=".pdf,.md,.txt"
+              accept=".pdf,.md,.txt,.docx,.xlsx"
               required
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white hover:file:bg-indigo-700"
